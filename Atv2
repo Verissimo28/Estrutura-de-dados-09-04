@@ -1,0 +1,71 @@
+#include <stdio.h>
+
+int main() {
+    int cpfs_inativos[11] = {11, 22, 33, 44, 55, 66, 77, 88, 99, 110};
+    int tamanho = 10;
+    int alvo = 99;
+    int novo_cpf;
+    
+    printf("Digite o CPF do novo paciente: ");
+    scanf("%d", &novo_cpf);
+
+    int i = tamanho - 1;
+    while(i >= 0 && cpfs_inativos[i] > novo_cpf) {
+        cpfs_inativos[i + 1] = cpfs_inativos[i];
+        i--;
+    }
+    cpfs_inativos[i + 1] = novo_cpf;
+    tamanho++;
+
+    printf("=== FASE 1: BUSCANDO PELO CPF %d === \n\n", alvo);
+    
+    int passos_linear = 0;
+    int encontrou_linear = 0;
+    
+    for(int i = 0; i < tamanho; i++) {
+        passos_linear++;
+        if (cpfs_inativos[i] == alvo) {
+            encontrou_linear = 1;
+            break;
+        }
+    }
+
+    printf("--- ABORDAGEM 1: BUSCA LINEAR ---\n");
+    if(encontrou_linear == 1) {
+        printf("SUCESSO! O CPF %d FOI ENCONTRADO EM %d PASSOS\n\n", alvo, passos_linear);
+    } else {
+        printf("CPF NAO ENCONTRADO APOS %d PASSOS\n\n", passos_linear);
+    }
+
+    int passos_binaria = 0;
+    int encontrou_binaria = 0;
+    
+    int inicio = 0;
+    int fim = tamanho - 1;
+    
+    while(inicio <= fim) {
+        passos_binaria++;
+        
+        int meio = inicio + ((fim - inicio) / 2);
+        
+        if(cpfs_inativos[meio] == alvo) {
+            encontrou_binaria = 1;
+            break;
+        }  
+        else if (cpfs_inativos[meio] < alvo) {
+            inicio = meio + 1;
+        }
+        else {
+            fim = meio - 1;
+        }
+    }
+
+    printf("--- ABORDAGEM 2: BUSCA BINARIA ---\n");
+    if(encontrou_binaria == 1) {
+        printf("SUCESSO! O CPF %d FOI ENCONTRADO EM %d PASSOS\n", alvo, passos_binaria);
+    } else {
+        printf("CPF NAO ENCONTRADO APOS %d PASSOS\n", passos_binaria);
+    }
+
+    return 0;
+}
